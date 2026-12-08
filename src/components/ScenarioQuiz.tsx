@@ -44,15 +44,15 @@ export const ScenarioQuiz: React.FC<ScenarioQuizProps> = ({ lang, textSize }) =>
   };
 
   return (
-    <section id="quiz" className="py-16 px-4 lg:px-8 max-w-5xl mx-auto">
-      <div className="text-center max-w-2xl mx-auto mb-10 space-y-3">
+    <section id="quiz" className="py-12 sm:py-16 px-4 sm:px-6 lg:px-8 max-w-5xl mx-auto overflow-x-hidden">
+      <div className="text-center max-w-2xl mx-auto mb-8 sm:mb-10 space-y-3">
         <span className="text-xs uppercase tracking-widest font-bold text-sky-600 dark:text-sky-400">
           {lang === 'kn' ? 'ನಿಮ್ಮ ಜಾಗೃತಿ ಪರೀಕ್ಷೆ' : 'Interactive Challenge'}
         </span>
-        <h2 className={`font-bold text-slate-900 dark:text-white ${textSize === 'large' ? 'text-3xl md:text-4xl' : 'text-2xl md:text-3xl'}`}>
+        <h2 className={`font-bold text-slate-900 dark:text-white ${textSize === 'large' ? 'text-2xl sm:text-3xl md:text-4xl' : 'text-xl sm:text-2xl md:text-3xl'}`}>
           {lang === 'kn' ? 'ಸ್ಕಾನ್ ಗುರುತಿಸಿ: ಸನ್ನಿವೇಶ ಆಧಾರಿತ ರಸಪ್ರಶ್ನೆ' : 'Spot the Scam: Scenario Quiz'}
         </h2>
-        <p className="text-slate-600 dark:text-slate-300 text-sm md:text-base">
+        <p className="text-slate-600 dark:text-slate-300 text-sm sm:text-base">
           {lang === 'kn'
             ? 'ನಿಜ ಜೀವನದ ವಂಚನೆ ಸಂದೇಶಗಳನ್ನು ಓದಿ ಸರಿಯಾದ ಸುರಕ್ಷಿತ ಕ್ರಮವನ್ನು ಆಯ್ಕೆ ಮಾಡಿ.'
             : 'Read 5 realistic scenarios encountered by mobile users across India and choose the safest response.'}
@@ -60,13 +60,13 @@ export const ScenarioQuiz: React.FC<ScenarioQuizProps> = ({ lang, textSize }) =>
       </div>
 
       {!quizCompleted ? (
-        <div className="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 p-6 sm:p-10 shadow-sm space-y-8">
+        <div className="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 p-5 sm:p-8 lg:p-10 shadow-sm space-y-6 sm:space-y-8">
           {/* Progress Header */}
-          <div className="flex items-center justify-between border-b border-slate-100 dark:border-slate-800 pb-4">
-            <span className="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+          <div className="flex items-center justify-between border-b border-slate-100 dark:border-slate-800 pb-4 gap-2">
+            <span className="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 shrink-0">
               {lang === 'kn' ? `ಪ್ರಶ್ನೆ ${currentIndex + 1} ರ 5` : `Question ${currentIndex + 1} of ${quizQuestionsData.length}`}
             </span>
-            <span className="text-xs font-semibold px-3 py-1 rounded-full bg-sky-100 dark:bg-sky-950 text-sky-700 dark:text-sky-300">
+            <span className="text-xs font-semibold px-3 py-1 rounded-full bg-sky-100 dark:bg-sky-950 text-sky-700 dark:text-sky-300 truncate max-w-[200px] sm:max-w-none">
               {currentQ.senderInfo[lang]}
             </span>
           </div>
@@ -77,7 +77,7 @@ export const ScenarioQuiz: React.FC<ScenarioQuizProps> = ({ lang, textSize }) =>
               <div className="w-10 h-10 rounded-xl bg-sky-100 dark:bg-sky-950 flex items-center justify-center text-sky-600 dark:text-sky-400 shrink-0 mt-1">
                 <HelpCircle className="w-5 h-5" />
               </div>
-              <p className={`font-semibold text-slate-900 dark:text-white leading-relaxed ${textSize === 'large' ? 'text-xl' : 'text-lg'}`}>
+              <p className={`font-semibold text-slate-900 dark:text-white leading-relaxed break-words ${textSize === 'large' ? 'text-lg sm:text-xl' : 'text-base sm:text-lg'}`}>
                 {currentQ.scenario[lang]}
               </p>
             </div>
@@ -104,15 +104,15 @@ export const ScenarioQuiz: React.FC<ScenarioQuizProps> = ({ lang, textSize }) =>
                   key={option.id}
                   disabled={isAnswered}
                   onClick={() => handleSelectOption(option.id, option.isCorrect)}
-                  className={`w-full text-left p-5 rounded-2xl border-2 transition-all flex items-start gap-4 font-medium text-sm sm:text-base ${optionStyle}`}
+                  className={`w-full text-left p-4 sm:p-5 rounded-2xl border-2 transition-all flex items-start gap-3 sm:gap-4 font-medium text-sm sm:text-base min-h-[56px] ${optionStyle}`}
                 >
                   <div className="w-6 h-6 rounded-full border-2 border-current flex items-center justify-center shrink-0 mt-0.5 text-xs font-bold">
                     {option.id.toUpperCase()}
                   </div>
-                  <div className="flex-1 space-y-2">
-                    <p>{option.text[lang]}</p>
+                  <div className="flex-1 space-y-2 min-w-0">
+                    <p className="break-words">{option.text[lang]}</p>
                     {isAnswered && (isSelected || option.isCorrect) && (
-                      <p className="text-xs pt-2 border-t border-current/10 leading-relaxed font-normal">
+                      <p className="text-xs pt-2 border-t border-current/10 leading-relaxed font-normal break-words">
                         {option.explanation[lang]}
                       </p>
                     )}
@@ -133,7 +133,7 @@ export const ScenarioQuiz: React.FC<ScenarioQuizProps> = ({ lang, textSize }) =>
             <div className="pt-4 flex justify-end">
               <button
                 onClick={handleNext}
-                className="px-6 py-3 rounded-xl bg-sky-600 hover:bg-sky-700 text-white font-semibold text-sm shadow-lg shadow-sky-600/25 flex items-center gap-2 transition-all"
+                className="w-full sm:w-auto min-h-[48px] px-6 py-3.5 rounded-xl bg-sky-600 hover:bg-sky-700 text-white font-semibold text-sm shadow-lg shadow-sky-600/25 flex items-center justify-center gap-2 transition-all"
               >
                 <span>{currentIndex === quizQuestionsData.length - 1 ? (lang === 'kn' ? 'ಫಲಿತಾಂಶ ವೀಕ್ಷಿಸಿ' : 'View Results') : (lang === 'kn' ? 'ಮುಂದಿನ ಪ್ರಶ್ನೆ' : 'Next Question')}</span>
                 <ArrowRight className="w-4 h-4" />
@@ -143,7 +143,7 @@ export const ScenarioQuiz: React.FC<ScenarioQuizProps> = ({ lang, textSize }) =>
         </div>
       ) : (
         /* Quiz Completed Card */
-        <div className="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 p-8 sm:p-12 text-center space-y-6 shadow-sm">
+        <div className="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 p-6 sm:p-12 text-center space-y-6 shadow-sm">
           <div className="w-20 h-20 rounded-3xl bg-amber-100 dark:bg-amber-950 flex items-center justify-center text-amber-600 dark:text-amber-400 mx-auto">
             <Award className="w-10 h-10" />
           </div>
@@ -167,7 +167,7 @@ export const ScenarioQuiz: React.FC<ScenarioQuizProps> = ({ lang, textSize }) =>
 
           <button
             onClick={handleRestart}
-            className="px-6 py-3 rounded-xl bg-sky-600 hover:bg-sky-700 text-white font-semibold text-sm inline-flex items-center gap-2 shadow-lg shadow-sky-600/25 transition-all"
+            className="w-full sm:w-auto min-h-[48px] px-6 py-3.5 rounded-xl bg-sky-600 hover:bg-sky-700 text-white font-semibold text-sm inline-flex items-center justify-center gap-2 shadow-lg shadow-sky-600/25 transition-all"
           >
             <RotateCcw className="w-4 h-4" />
             <span>{lang === 'kn' ? 'ಮತ್ತೆ ರಸಪ್ರಶ್ನೆ ಆಡಿ' : 'Retake Quiz'}</span>

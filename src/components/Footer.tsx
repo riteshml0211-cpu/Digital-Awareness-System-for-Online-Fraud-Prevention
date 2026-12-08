@@ -7,11 +7,11 @@ interface FooterProps {
 
 export const Footer: React.FC<FooterProps> = ({ lang }) => {
   return (
-    <footer className="bg-slate-900 text-slate-400 py-12 px-4 lg:px-8 border-t border-slate-800">
+    <footer className="bg-slate-900 text-slate-400 py-12 px-4 sm:px-6 lg:px-8 border-t border-slate-800 overflow-x-hidden">
       <div className="max-w-7xl mx-auto space-y-8">
-        <div className="flex flex-col md:flex-row items-center justify-between gap-6">
+        <div className="flex flex-col md:flex-row items-center justify-between gap-6 text-center md:text-left">
           <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-xl bg-sky-600 flex items-center justify-center text-white">
+            <div className="w-10 h-10 rounded-xl bg-sky-600 flex items-center justify-center text-white shrink-0">
               <ShieldCheck className="w-6 h-6" />
             </div>
             <div>
@@ -24,9 +24,9 @@ export const Footer: React.FC<FooterProps> = ({ lang }) => {
             </div>
           </div>
 
-          <div className="flex items-center gap-2 text-xs text-slate-400 bg-slate-800/80 px-4 py-2 rounded-xl border border-slate-700">
-            <GraduationCap className="w-4 h-4 text-sky-400" />
-            <span>
+          <div className="flex items-center gap-2 text-xs text-slate-400 bg-slate-800/80 px-4 py-3 rounded-xl border border-slate-700 text-center md:text-right">
+            <GraduationCap className="w-4 h-4 text-sky-400 shrink-0" />
+            <span className="break-words">
               {lang === 'kn'
                 ? 'ಕಂಪ್ಯೂಟರ್ ಸೈನ್ಸ್ ಮತ್ತು ಇಂಜಿನಿಯರಿಂಗ್ ವಿಭಾಗ, ಬಸವೇಶ್ವರ ಇಂಜಿನಿಯರಿಂಗ್ ಕಾಲೇಜು, ಬಾಗಲಕೋಟೆ'
                 : 'Dept. of Computer Science & Engineering, Basaveshwar Engineering College, Bagalkot'}
@@ -35,7 +35,7 @@ export const Footer: React.FC<FooterProps> = ({ lang }) => {
         </div>
 
         {/* Mandatory Disclaimer */}
-        <div className="bg-slate-950/60 p-5 rounded-2xl border border-slate-800/80 text-xs text-slate-400 leading-relaxed text-center md:text-left">
+        <div className="bg-slate-950/60 p-5 rounded-2xl border border-slate-800/80 text-xs text-slate-400 leading-relaxed text-center md:text-left break-words">
           <strong className="text-slate-300 block mb-1">
             {lang === 'kn' ? 'ಹಕ್ಕುತ್ಯಾಗ (Disclaimer):' : 'Official Disclaimer:'}
           </strong>

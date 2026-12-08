@@ -36,17 +36,17 @@ export const SafetyChecklist: React.FC<SafetyChecklistProps> = ({ lang, textSize
   const progressPercentage = Math.round((checkedIds.length / safetyChecklistData.length) * 100);
 
   return (
-    <section id="checklist" className="py-16 px-4 lg:px-8 max-w-7xl mx-auto bg-slate-50 dark:bg-slate-900/50 rounded-3xl my-12 border border-slate-200 dark:border-slate-800">
-      <div className="max-w-4xl mx-auto space-y-8">
+    <section id="checklist" className="py-12 sm:py-16 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto bg-slate-50 dark:bg-slate-900/50 rounded-3xl my-8 sm:my-12 border border-slate-200 dark:border-slate-800 overflow-x-hidden">
+      <div className="max-w-4xl mx-auto space-y-6 sm:space-y-8">
         {/* Header */}
         <div className="text-center space-y-3">
           <span className="text-xs uppercase tracking-widest font-bold text-emerald-600 dark:text-emerald-400">
             {lang === 'kn' ? 'ದೈನಂದಿನ ಸುರಕ್ಷತಾ ಅಭ್ಯಾಸಗಳು' : 'Daily Digital Hygiene'}
           </span>
-          <h2 className={`font-bold text-slate-900 dark:text-white ${textSize === 'large' ? 'text-3xl md:text-4xl' : 'text-2xl md:text-3xl'}`}>
+          <h2 className={`font-bold text-slate-900 dark:text-white ${textSize === 'large' ? 'text-2xl sm:text-3xl md:text-4xl' : 'text-xl sm:text-2xl md:text-3xl'}`}>
             {lang === 'kn' ? 'ಪ್ರಾಯೋಗಿಕ ಡಿಜಿಟಲ್ ಭದ್ರತಾ ಪಟ್ಟಿ' : 'Practical Safety Checklists'}
           </h2>
-          <p className="text-slate-600 dark:text-slate-300 text-sm md:text-base">
+          <p className="text-slate-600 dark:text-slate-300 text-sm sm:text-base">
             {lang === 'kn'
               ? 'ಆನ್‌ಲೈನ್ ವಂಚನೆಗಳಿಂದ ಸುರಕ್ಷಿತವಾಗಿರಲು ಪ್ರತಿದಿನ ಪಾಲಿಸಬೇಕಾದ ಪ್ರಮುಖ ಅಭ್ಯಾಸಗಳು. ಪರಿಶೀಲಿಸಿ ಟಿಕ್ ಮಾಡಿ!'
               : 'Check off these essential digital hygiene rules to protect yourself and your family from online fraud.'}
@@ -54,9 +54,9 @@ export const SafetyChecklist: React.FC<SafetyChecklistProps> = ({ lang, textSize
         </div>
 
         {/* Progress Bar Card */}
-        <div className="bg-white dark:bg-slate-900 p-6 rounded-2xl shadow-sm border border-slate-200 dark:border-slate-800 flex flex-col sm:flex-row items-center justify-between gap-4">
-          <div className="flex items-center gap-3">
-            <div className="w-12 h-12 rounded-xl bg-emerald-100 dark:bg-emerald-950 flex items-center justify-center text-emerald-600 dark:text-emerald-400">
+        <div className="bg-white dark:bg-slate-900 p-5 sm:p-6 rounded-2xl shadow-sm border border-slate-200 dark:border-slate-800 flex flex-col sm:flex-row items-center justify-between gap-4">
+          <div className="flex items-center gap-3 w-full sm:w-auto">
+            <div className="w-12 h-12 rounded-xl bg-emerald-100 dark:bg-emerald-950 flex items-center justify-center text-emerald-600 dark:text-emerald-400 shrink-0">
               <ShieldCheck className="w-6 h-6" />
             </div>
             <div>
@@ -70,7 +70,7 @@ export const SafetyChecklist: React.FC<SafetyChecklistProps> = ({ lang, textSize
             </div>
           </div>
 
-          <div className="w-full sm:w-48 bg-slate-100 dark:bg-slate-800 h-3 rounded-full overflow-hidden">
+          <div className="w-full sm:w-48 bg-slate-100 dark:bg-slate-800 h-3 rounded-full overflow-hidden shrink-0">
             <div
               className="bg-emerald-500 h-full transition-all duration-500"
               style={{ width: `${progressPercentage}%` }}
@@ -87,34 +87,30 @@ export const SafetyChecklist: React.FC<SafetyChecklistProps> = ({ lang, textSize
               <div
                 key={item.id}
                 onClick={() => toggleCheck(item.id)}
-                className={`p-5 rounded-2xl border transition-all cursor-pointer flex items-start gap-4 ${
+                className={`p-4 sm:p-5 rounded-2xl border transition-all cursor-pointer flex items-start gap-3 sm:gap-4 min-h-[64px] ${
                   isChecked
                     ? 'bg-emerald-50/50 dark:bg-emerald-950/20 border-emerald-300 dark:border-emerald-800/60'
                     : 'bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-800 hover:border-slate-300 dark:hover:border-slate-700'
                 }`}
               >
-                <button
-                  type="button"
-                  className="mt-0.5 text-emerald-600 dark:text-emerald-400 focus:outline-none"
-                  aria-label={isChecked ? 'Uncheck' : 'Check'}
-                >
+                <div className="mt-0.5 text-emerald-600 dark:text-emerald-400 shrink-0">
                   {isChecked ? (
                     <CheckSquare className="w-6 h-6 text-emerald-600 dark:text-emerald-400" />
                   ) : (
                     <Square className="w-6 h-6 text-slate-400" />
                   )}
-                </button>
+                </div>
 
-                <div className="space-y-1 flex-1">
+                <div className="space-y-1 flex-1 min-w-0">
                   <div className="flex items-center justify-between gap-2">
-                    <span className="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">
+                    <span className="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 truncate">
                       {item.category[lang]}
                     </span>
                   </div>
-                  <h3 className={`font-bold text-slate-900 dark:text-white ${textSize === 'large' ? 'text-lg' : 'text-base'} ${isChecked ? 'line-through text-slate-500 dark:text-slate-400' : ''}`}>
+                  <h3 className={`font-bold text-slate-900 dark:text-white break-words ${textSize === 'large' ? 'text-base sm:text-lg' : 'text-sm sm:text-base'} ${isChecked ? 'line-through text-slate-500 dark:text-slate-400' : ''}`}>
                     {item.title[lang]}
                   </h3>
-                  <p className="text-slate-600 dark:text-slate-300 text-xs sm:text-sm">
+                  <p className="text-slate-600 dark:text-slate-300 text-xs sm:text-sm break-words">
                     {item.description[lang]}
                   </p>
                 </div>
