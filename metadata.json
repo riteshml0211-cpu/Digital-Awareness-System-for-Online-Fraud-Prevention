@@ -1,0 +1,6 @@
+{
+  "name": "Digital Awareness System for Online Fraud Prevention",
+  "description": "Plain-language online fraud prevention, scam warning signs, safety checklists, and official Indian reporting resources for community residents and citizens.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
