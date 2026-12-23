@@ -50,9 +50,12 @@ export const Navbar: React.FC<NavbarProps> = ({ lang, setLang, textSize, setText
           </a>
 
           {/* Zone 2: Desktop Navigation Links */}
-          <nav className="hidden md:flex items-center gap-6 text-sm font-medium text-slate-600 dark:text-slate-300">
+          <nav className="hidden md:flex items-center gap-5 text-sm font-medium text-slate-600 dark:text-slate-300">
             <a href="#scams" className="hover:text-sky-600 dark:hover:text-sky-400 transition-colors whitespace-nowrap">
               {lang === 'kn' ? 'ಸಾಮಾನ್ಯ ವಂಚನೆಗಳು' : 'Common Scams'}
+            </a>
+            <a href="#ai-checker" className="text-sky-600 dark:text-sky-400 font-bold hover:underline transition-colors whitespace-nowrap flex items-center gap-1">
+              <span>{lang === 'kn' ? 'AI ಸ್ಕಾನ್ ಪರೀಕ್ಷಕ' : 'AI Scam Checker'}</span>
             </a>
             <a href="#checklist" className="hover:text-sky-600 dark:hover:text-sky-400 transition-colors whitespace-nowrap">
               {lang === 'kn' ? 'ಸುರಕ್ಷತಾ ಪಟ್ಟಿ' : 'Safety Checklist'}
@@ -117,6 +120,12 @@ export const Navbar: React.FC<NavbarProps> = ({ lang, setLang, textSize, setText
             className="px-3.5 py-1.5 rounded-full bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs font-semibold text-slate-700 dark:text-slate-200 whitespace-nowrap shrink-0 shadow-xs"
           >
             {lang === 'kn' ? 'ಸಾಮಾನ್ಯ ವಂಚನೆಗಳು' : 'Common Scams'}
+          </a>
+          <a
+            href="#ai-checker"
+            className="px-3.5 py-1.5 rounded-full bg-sky-600 text-white border border-sky-500 text-xs font-bold whitespace-nowrap shrink-0 shadow-xs"
+          >
+            {lang === 'kn' ? '✨ AI ಸ್ಕಾನ್ ಪರೀಕ್ಷಕ' : '✨ AI Scam Checker'}
           </a>
           <a
             href="#checklist"

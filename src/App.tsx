@@ -7,9 +7,11 @@ import React, { useState } from 'react';
 import { Navbar } from './components/Navbar';
 import { HeroBanner } from './components/HeroBanner';
 import { ScamTopics } from './components/ScamTopics';
+import { AiScamChecker } from './components/AiScamChecker';
 import { SafetyChecklist } from './components/SafetyChecklist';
 import { ScenarioQuiz } from './components/ScenarioQuiz';
 import { OfficialDirectory } from './components/OfficialDirectory';
+import { CyberShieldAssistant } from './components/CyberShieldAssistant';
 import { Footer } from './components/Footer';
 
 export default function App() {
@@ -25,10 +27,14 @@ export default function App() {
       <main className="space-y-12">
         <HeroBanner lang={lang} textSize={textSize} />
         <ScamTopics lang={lang} textSize={textSize} />
+        <AiScamChecker lang={lang} textSize={textSize} />
         <SafetyChecklist lang={lang} textSize={textSize} />
         <ScenarioQuiz lang={lang} textSize={textSize} />
         <OfficialDirectory lang={lang} textSize={textSize} />
       </main>
+
+      {/* Floating Cyber Shield Assistant Chatbot */}
+      <CyberShieldAssistant lang={lang} textSize={textSize} />
 
       {/* Footer with disclaimer & credits */}
       <Footer lang={lang} />
